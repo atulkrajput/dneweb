@@ -133,11 +133,30 @@ class ChatAssistantService
         return ['ok' => false, 'content' => null, 'message' => $message, 'busy' => $busy, 'actions' => [], 'tools' => $tools->used];
     }
 
+    /**
+     * Offices as one line for the assistant, e.g. "India (Registered Office: ...); Canada".
+     */
+    public static function officesText(): string
+    {
+        $parts = [];
+        foreach ([
+            'India' => ['office_india_company', 'office_india_address', 'Registered Office', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001'],
+            'Canada' => ['office_canada_company', 'office_canada_address', 'Office', ''],
+        ] as $country => [$companyKey, $addressKey, $label, $default]) {
+            $company = trim((string) Setting::get($companyKey));
+            $address = trim((string) (Setting::get($addressKey) ?: $default));
+            $details = array_filter([$company, $address ? "{$label}: {$address}" : null]);
+            $parts[] = $country . ($details ? ' (' . implode(', ', $details) . ')' : '');
+        }
+
+        return 'Offices in ' . implode('; ', $parts);
+    }
+
     protected function systemPrompt(?string $pageUrl): string
     {
         $name = $this->assistantName();
         $email = Setting::get('contact_email') ?: 'hello@dneco.io';
-        $location = Setting::get('company_location') ?: 'Chicago, IL, USA';
+        $location = self::officesText();
         $page = $pageUrl ? Str::limit(parse_url($pageUrl, PHP_URL_PATH) ?: '/', 200, '') : '/';
 
         return <<<PROMPT
@@ -178,7 +197,7 @@ PROMPT;
     {
         return Cache::remember('chat.knowledge', 600, function () use ($email, $location) {
             $parts = [
-                "Company: DNE Consultants (website dneco.io). Location: {$location}. Contact email: {$email}. Contact page: /contact.",
+                "Company: DNE Consultants (website dneco.io). {$location}. Contact email: {$email}. Contact page: /contact.",
                 'Main pages: Home (/), Services (/services), Products (/products), Insights blog (/insights), About (/about), Contact (/contact), Privacy Policy (/legal/privacy-policy).',
             ];
 

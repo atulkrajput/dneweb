@@ -6,6 +6,7 @@ import { Button } from '@/Components/ui/button';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { getTrackingData } from '@/lib/tracking';
 import XIcon from '@/Components/icons/XIcon';
+import { getOffices } from '@/lib/offices';
 
 // Lazy-load SweetAlert2 — only needed on form submission, not initial render
 const showAlert = async (options) => {
@@ -161,7 +162,7 @@ export default function Contact({ page }) {
   ];
 
   const email = settings.contact_email || 'hello@dneco.io';
-  const location = settings.company_location || 'Chicago, IL, USA';
+  const offices = getOffices(settings);
 
   return (
     <PublicLayout>
@@ -257,10 +258,16 @@ export default function Contact({ page }) {
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors"><Mail className="h-6 w-6 text-primary" /></div>
                   <div><h3 className="text-lg font-semibold text-foreground mb-1">Email</h3><a href={`mailto:${email}`} className="text-muted-foreground hover:text-primary transition-colors">{email}</a></div>
                 </div>
-                <div className="flex items-start gap-5 group">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors"><MapPin className="h-6 w-6 text-primary" /></div>
-                  <div><h3 className="text-lg font-semibold text-foreground mb-1">Headquarters</h3><p className="text-muted-foreground">{location}</p></div>
-                </div>
+                {offices.map((office) => (
+                  <div key={office.key} className="flex items-start gap-5 group">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors"><MapPin className="h-6 w-6 text-primary" /></div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">{office.country}{office.address ? <span className="text-sm font-normal text-muted-foreground"> · {office.label}</span> : null}</h3>
+                      {office.company && <p className="text-foreground font-medium">{office.company}</p>}
+                      {office.address && <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{office.address}</p>}
+                    </div>
+                  </div>
+                ))}
                 <div className="flex items-start gap-5 group">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors"><Clock className="h-6 w-6 text-primary" /></div>
                   <div><h3 className="text-lg font-semibold text-foreground mb-1">Response Time</h3><p className="text-muted-foreground leading-relaxed">We respond to all enquiries within 1 business day. No automated replies, just real people.</p></div>

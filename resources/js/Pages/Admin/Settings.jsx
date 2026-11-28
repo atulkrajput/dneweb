@@ -19,7 +19,10 @@ export default function Settings({ settings }) {
     ],
     contact: [
       { key: 'contact_email', label: 'Contact Email', type: 'email' },
-      { key: 'company_location', label: 'Company Location', type: 'text' },
+      { key: 'office_india_company', label: 'India office — company name', type: 'text', placeholder: 'e.g. DNE Consultants Private Limited' },
+      { key: 'office_india_address', label: 'India office — Registered Office address', type: 'textarea', placeholder: 'Street, city, state, PIN' },
+      { key: 'office_canada_company', label: 'Canada office — company name', type: 'text', placeholder: 'e.g. DNE Consultants Inc.' },
+      { key: 'office_canada_address', label: 'Canada office — address', type: 'textarea', placeholder: 'Street, city, province, postal code' },
     ],
     social: [
       { key: 'facebook_url', label: 'Facebook URL', type: 'url' },

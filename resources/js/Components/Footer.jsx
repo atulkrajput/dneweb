@@ -3,6 +3,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { Facebook, Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import XIcon from '@/Components/icons/XIcon';
+import { getOffices } from '@/lib/offices';
 
 export default function Footer() {
   const { settings = {}, footerServices = [] } = usePage().props;
@@ -26,7 +27,7 @@ export default function Footer() {
   ];
 
   const email = settings.contact_email || 'hello@dneco.io';
-  const location = settings.company_location || 'Chicago, IL';
+  const offices = getOffices(settings);
   const tagline = settings.footer_tagline || 'Technology that works. Results you can measure.';
 
   return (
@@ -86,10 +87,16 @@ export default function Footer() {
                   {email}
                 </a>
               </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-muted-foreground">{location}</span>
-              </div>
+              {offices.map((office) => (
+                <div key={office.key} className="flex items-start space-x-3">
+                  <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">
+                    <span className="block font-medium text-foreground">{office.country}</span>
+                    {office.company && <span className="block">{office.company}</span>}
+                    {office.address && <span className="block whitespace-pre-line">{office.address}</span>}
+                  </span>
+                </div>
+              ))}
             </div>
 
             <div className="flex gap-4">
