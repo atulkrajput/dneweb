@@ -118,7 +118,7 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-border">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} DNE Technology Consultants. All rights reserved.
+              © {new Date().getFullYear()} DNECO All rights reserved.
             </p>
             <div className="flex space-x-6">
               <Link href="/legal/privacy-policy" className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200">
