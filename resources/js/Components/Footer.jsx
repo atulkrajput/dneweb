@@ -41,6 +41,20 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {tagline}
             </p>
+            <div className="flex gap-4 mt-6">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? "_blank" : "_self"}
+                  rel={social.href.startsWith('http') ? "noopener noreferrer" : ""}
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-muted-foreground hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110 shadow-sm"
+                >
+                  <social.icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
@@ -77,7 +91,7 @@ export default function Footer() {
 
           <div>
             <span className="text-sm font-semibold text-foreground mb-6 block">Get in Touch</span>
-            <div className="space-y-4 mb-8">
+            <div className="space-y-4">
               <div className="flex items-start space-x-3 group">
                 <Mail className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                 <a
@@ -96,21 +110,6 @@ export default function Footer() {
                     {office.address && <span className="block whitespace-pre-line">{office.address}</span>}
                   </span>
                 </div>
-              ))}
-            </div>
-
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={social.href.startsWith('http') ? "_blank" : "_self"}
-                  rel={social.href.startsWith('http') ? "noopener noreferrer" : ""}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-muted-foreground hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110 shadow-sm"
-                >
-                  <social.icon className="h-4 w-4" />
-                </a>
               ))}
             </div>
           </div>
