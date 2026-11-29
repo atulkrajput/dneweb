@@ -134,14 +134,14 @@ class ChatAssistantService
     }
 
     /**
-     * Offices as one line for the assistant, e.g. "India (Registered Office: ...); Canada".
+     * Offices as one line for the assistant, e.g. "Canada (Office: ...); India (Registered Office: ...)".
      */
     public static function officesText(): string
     {
         $parts = [];
         foreach ([
-            'India' => ['office_india_company', 'office_india_address', 'Registered Office', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001'],
             'Canada' => ['office_canada_company', 'office_canada_address', 'Office', ''],
+            'India' => ['office_india_company', 'office_india_address', 'Registered Office', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001'],
         ] as $country => [$companyKey, $addressKey, $label, $default]) {
             $company = trim((string) Setting::get($companyKey));
             $address = trim((string) (Setting::get($addressKey) ?: $default));

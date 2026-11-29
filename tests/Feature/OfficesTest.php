@@ -31,6 +31,7 @@ class OfficesTest extends TestCase
 
         $this->assertStringContainsString('India (Registered Office: 2nd Floor, 44A IT Park', $text);
         $this->assertStringContainsString('Canada (Office: 100 King St W, Toronto, ON)', $text);
+        $this->assertLessThan(strpos($text, 'India'), strpos($text, 'Canada'));
         $this->assertStringNotContainsString('Chicago', $text);
     }
 }
