@@ -16,7 +16,9 @@ class OfficesTest extends TestCase
     {
         $this->get('/contact')->assertOk()->assertInertia(fn ($page) => $page
             ->where('settings.office_india_address', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001')
-            ->where('settings.office_canada_address', ''));
+            ->where('settings.office_canada_address', 'Vancouver, BC, Canada')
+            ->where('settings.office_canada_company', 'DNE Technology Consultants INC.')
+            ->where('settings.office_india_company', 'DNECO Labs Private Limited'));
 
         Setting::set('office_canada_address', '100 King St W, Toronto, ON', 'contact');
 
@@ -29,8 +31,8 @@ class OfficesTest extends TestCase
 
         $text = ChatAssistantService::officesText();
 
-        $this->assertStringContainsString('India (Registered Office: 2nd Floor, 44A IT Park', $text);
-        $this->assertStringContainsString('Canada (Office: 100 King St W, Toronto, ON)', $text);
+                $this->assertStringContainsString('Canada (DNE Technology Consultants INC., Office: 100 King St W, Toronto, ON)', $text);
+        $this->assertStringContainsString('India (DNECO Labs Private Limited, Registered Office', $text);
         $this->assertLessThan(strpos($text, 'India'), strpos($text, 'Canada'));
         $this->assertStringNotContainsString('Chicago', $text);
     }
