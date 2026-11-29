@@ -28,7 +28,7 @@ export default function Footer() {
 
   const email = settings.contact_email || 'hello@dneco.io';
   const offices = getOffices(settings);
-  const tagline = settings.footer_tagline || 'Technology that works. Results you can measure.';
+  const tagline = settings.footer_tagline || 'Technology that works. Results that matter.';
 
   return (
     <footer className="bg-background border-t border-border">
