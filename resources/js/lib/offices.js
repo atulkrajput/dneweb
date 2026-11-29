@@ -3,7 +3,7 @@
 export const CANADA_COMPANY_DEFAULT = 'DNE Technology Consultants INC.';
 export const CANADA_ADDRESS_DEFAULT = 'Vancouver, BC, Canada';
 export const INDIA_COMPANY_DEFAULT = 'DNECO Labs Private Limited';
-export const INDIA_ADDRESS_DEFAULT = '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001';
+export const INDIA_ADDRESS_DEFAULT = 'Dehradun, Uttarakhand (INDIA) 248001';
 
 export function getOffices(settings = {}) {
   return [

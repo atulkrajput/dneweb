@@ -141,7 +141,7 @@ class ChatAssistantService
         $parts = [];
         foreach ([
             'Canada' => ['office_canada_company', 'office_canada_address', 'Office', 'Vancouver, BC, Canada', 'DNE Technology Consultants INC.'],
-            'India' => ['office_india_company', 'office_india_address', 'Registered Office', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001', 'DNECO Labs Private Limited'],
+            'India' => ['office_india_company', 'office_india_address', 'Registered Office', 'Dehradun, Uttarakhand (INDIA) 248001', 'DNECO Labs Private Limited'],
         ] as $country => [$companyKey, $addressKey, $label, $default, $defaultCompany]) {
             $company = trim((string) (Setting::get($companyKey) ?: $defaultCompany));
             $address = trim((string) (Setting::get($addressKey) ?: $default));

@@ -15,7 +15,7 @@ class OfficesTest extends TestCase
     public function test_contact_page_gets_the_india_office_and_editable_canada_office(): void
     {
         $this->get('/contact')->assertOk()->assertInertia(fn ($page) => $page
-            ->where('settings.office_india_address', '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001')
+            ->where('settings.office_india_address', 'Dehradun, Uttarakhand (INDIA) 248001')
             ->where('settings.office_canada_address', 'Vancouver, BC, Canada')
             ->where('settings.office_canada_company', 'DNE Technology Consultants INC.')
             ->where('settings.office_india_company', 'DNECO Labs Private Limited'));

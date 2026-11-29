@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         // Settings
         $settings = [
             ['group' => 'contact', 'key' => 'contact_email', 'value' => 'hello@dneco.io'],
-            ['group' => 'contact', 'key' => 'office_india_address', 'value' => '2nd Floor, 44A IT Park, Sahastradhara Road, Dehradun, Uttarakhand 248001'],
+            ['group' => 'contact', 'key' => 'office_india_address', 'value' => 'Dehradun, Uttarakhand (INDIA) 248001'],
             ['group' => 'contact', 'key' => 'office_canada_company', 'value' => 'DNE Technology Consultants INC.'],
             ['group' => 'contact', 'key' => 'office_canada_address', 'value' => 'Vancouver, BC, Canada'],
             ['group' => 'contact', 'key' => 'office_india_company', 'value' => 'DNECO Labs Private Limited'],
