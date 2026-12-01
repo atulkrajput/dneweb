@@ -4,6 +4,7 @@ import { Plus, Minus, X, Calendar, User, UserCheck, GripVertical, Timer, Edit3, 
 import AdminLayout from '@/Layouts/AdminLayout';
 import RichTextEditor from '@/Components/RichTextEditor';
 import AiImproveButton from '@/Components/AiImproveButton';
+import { TASK_TYPES, DEFAULT_TASK_TYPE } from '@/lib/taskTypes';
 
 const COLUMN_CONFIG = {
   todo: { label: 'To Do', color: 'border-t-blue-500' },
@@ -39,6 +40,7 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
     sprint_id: '',
     goal_id: '',
     title: '',
+    type: DEFAULT_TASK_TYPE,
     description: '',
     expected_impact: '',
     impact_level: 'medium',
@@ -115,6 +117,7 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
       sprint_id: filters.sprint_id || undefined,
       assignee_id: filters.assignee_id || undefined,
       due: filters.due || undefined,
+      type: filters.type || undefined,
       ...overrides,
     };
     // Drop empty values so the URL stays clean.
@@ -146,6 +149,7 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
           due_date: defaultDueDate(),
           estimated_hours: DEFAULT_ESTIMATED_HOURS,
           impact_level: 'medium',
+          type: DEFAULT_TASK_TYPE,
         }));
         if (fileInputRef.current) fileInputRef.current.value = '';
         setShowCreate(false);
@@ -250,6 +254,21 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
                   <option value="unassigned">Unassigned</option>
                   {Object.entries(team).map(([id, name]) => (
                     <option key={id} value={id}>{name}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Type Filter */}
+              <div className="flex items-center gap-2">
+                <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Type</label>
+                <select
+                  value={filters.type || ''}
+                  onChange={(e) => applyFilters({ type: e.target.value || undefined })}
+                  className="form-input text-sm min-w-[140px]"
+                >
+                  <option value="">All types</option>
+                  {Object.entries(TASK_TYPES).map(([value, t]) => (
+                    <option key={value} value={value}>{t.label}</option>
                   ))}
                 </select>
               </div>
@@ -439,7 +458,15 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div>
+                <label className="form-label">Type</label>
+                <select value={data.type} onChange={(e) => setData('type', e.target.value)} className="form-input">
+                  {Object.entries(TASK_TYPES).map(([value, t]) => (
+                    <option key={value} value={value}>{t.label}</option>
+                  ))}
+                </select>
+              </div>
               <div>
                 <label className="form-label">Assignee</label>
                 <select value={data.assignee_id} onChange={(e) => setData('assignee_id', e.target.value)} className="form-input">
@@ -592,6 +619,11 @@ export default function TasksIndex({ columns, projects, goals, currentProject, t
                         </div>
                       </div>
                       <div className="flex items-center gap-2 mt-2 flex-wrap">
+                        {TASK_TYPES[task.type] && (
+                          <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${TASK_TYPES[task.type].badge}`}>
+                            {TASK_TYPES[task.type].label}
+                          </span>
+                        )}
                         <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${PRIORITY_COLORS[task.priority]}`}>
                           {task.priority}
                         </span>

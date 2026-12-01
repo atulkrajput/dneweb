@@ -57,6 +57,7 @@ class TaskController extends Controller
         $sprintId = $request->input('sprint_id');
         $assigneeId = $request->input('assignee_id');
         $due = $request->input('due');
+        $type = in_array($request->input('type'), Task::TYPES, true) ? $request->input('type') : null;
 
         $query = Task::with(['assignee:id,name', 'reviewer:id,name', 'project:id,name', 'sprint:id,name']);
 
@@ -87,6 +88,10 @@ class TaskController extends Controller
             } else {
                 $query->where('assignee_id', $assigneeId);
             }
+        }
+
+        if ($type) {
+            $query->where('type', $type);
         }
 
         // Due-date filter. "done" tasks are excluded from the overdue/upcoming buckets.
@@ -126,7 +131,7 @@ class TaskController extends Controller
         if ($projectId) {
             $sprints = Sprint::select('id', 'name', 'status', 'project_id', 'start_date', 'end_date')
                 ->where('project_id', $projectId)
-                ->orderByRaw("FIELD(status, 'active', 'planning', 'completed')")
+                ->orderByRaw("CASE status WHEN 'active' THEN 1 WHEN 'planning' THEN 2 WHEN 'completed' THEN 3 ELSE 4 END")
                 ->orderBy('start_date', 'desc')
                 ->get();
         }
@@ -143,6 +148,7 @@ class TaskController extends Controller
                 'sprint_id' => $sprintId,
                 'assignee_id' => $assigneeId,
                 'due' => $due,
+                'type' => $type,
             ],
         ]);
     }
@@ -156,6 +162,7 @@ class TaskController extends Controller
             'sprint_id' => 'nullable|exists:sprints,id',
             'goal_id' => 'nullable|exists:goals,id',
             'title' => 'required|string|max:255',
+            'type' => 'nullable|string|in:' . implode(',', Task::TYPES),
             'description' => 'nullable|string|max:20000',
             'expected_impact' => 'nullable|string|max:2000',
             'maintenance_risk' => 'nullable|string|max:2000',
@@ -231,6 +238,7 @@ class TaskController extends Controller
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'type' => 'nullable|string|in:' . implode(',', Task::TYPES),
             'description' => 'nullable|string|max:20000',
             'goal_id' => 'nullable|exists:goals,id',
             'expected_impact' => 'nullable|string|max:2000',

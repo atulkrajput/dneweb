@@ -17,6 +17,7 @@ class Task extends Model
         'sprint_id',
         'goal_id',
         'title',
+        'type',
         'description',
         'expected_impact',
         'actual_impact',
@@ -59,6 +60,9 @@ class Task extends Model
     ];
 
     const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
+
+    // Kind of work: shown as a badge and used to filter the task board.
+    const TYPES = ['bug', 'enhancement', 'feature'];
 
     // Business-impact level, drives impact-points scoring and the "low/no impact" badge.
     const IMPACT_NONE = 'none';

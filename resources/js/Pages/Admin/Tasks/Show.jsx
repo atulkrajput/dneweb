@@ -5,6 +5,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import NotesSection from '@/Components/NotesSection';
 import RichTextEditor from '@/Components/RichTextEditor';
 import AiImproveButton from '@/Components/AiImproveButton';
+import { TASK_TYPES } from '@/lib/taskTypes';
 
 const STATUS_LABELS = {
   todo: 'To Do',
@@ -33,6 +34,7 @@ export default function TaskShow({ task, team, sprints, projects, goals, interna
   const fileInputRef = useRef(null);
   const { data, setData, processing, errors } = useForm({
     title: task.title,
+    type: task.type || '',
     description: task.description || '',
     goal_id: task.goal_id || '',
     expected_impact: task.expected_impact || '',
@@ -296,7 +298,14 @@ export default function TaskShow({ task, team, sprints, projects, goals, interna
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <label className="form-label">Type</label>
+                      <select value={data.type} onChange={(e) => setData('type', e.target.value)} className="form-input">
+                        <option value="">Not set</option>
+                        {Object.entries(TASK_TYPES).map(([value, t]) => <option key={value} value={value}>{t.label}</option>)}
+                      </select>
+                    </div>
                     <div>
                       <label className="form-label">Status</label>
                       <select value={data.status} onChange={(e) => setData('status', e.target.value)} className="form-input">
@@ -691,6 +700,16 @@ export default function TaskShow({ task, team, sprints, projects, goals, interna
           {!editing && (
             <div className="lg:col-span-1 space-y-4">
               <div className="bg-card border border-border rounded-xl p-4 space-y-4">
+                <div>
+                  <label className="text-xs text-muted-foreground uppercase tracking-wider">Type</label>
+                  <p className="mt-1">
+                    {TASK_TYPES[task.type] ? (
+                      <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${TASK_TYPES[task.type].badge}`}>{TASK_TYPES[task.type].label}</span>
+                    ) : (
+                      <span className="text-sm text-muted-foreground">Not set</span>
+                    )}
+                  </p>
+                </div>
                 <div>
                   <label className="text-xs text-muted-foreground uppercase tracking-wider">Priority</label>
                   <p className={`text-sm font-medium capitalize mt-1 ${PRIORITY_COLORS[task.priority]}`}>{task.priority}</p>
