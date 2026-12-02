@@ -77,10 +77,10 @@ class ContactFormController extends Controller
         $lead = Lead::create([
             'contact_id' => $contact->id,
             'name' => $validated['full_name'],
-            'company' => $validated['company'],
+            'company' => $validated['company'] ?? null,
             'email' => $validated['email'],
             'interested_service' => $validated['inquiry_type'],
-            'notes' => $validated['message'],
+            'notes' => $validated['message'] ?? null,
             'status' => Lead::STATUS_NEW,
             // Campaign tracking
             'landing_url' => $tracking['landing_url'] ?? null,
@@ -116,7 +116,7 @@ class ContactFormController extends Controller
             Mail::to($contact->email)->send(new ContactThankYou($contact));
 
             // Admin notification email
-            Mail::to('letsbuild@dneco.io')->send(new ContactAdminNotification($contact));
+            ContactAdminNotification::sendToTeam($contact);
         } catch (\Exception $e) {
             Log::error('Failed to send contact form emails: ' . $e->getMessage());
         }

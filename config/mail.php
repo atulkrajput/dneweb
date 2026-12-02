@@ -18,6 +18,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | New lead notifications
+    |--------------------------------------------------------------------------
+    | Who gets the "new lead" email (contact form, AI chat, demo requests).
+    */
+
+    'lead_notifications' => [
+        'to' => env('LEAD_NOTIFY_TO', 'dharni@dneco.io'),
+        'cc' => array_filter(array_map('trim', explode(',', env('LEAD_NOTIFY_CC', 'atul@dneco.io,support@dneco.io')))),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Mailer Configurations
     |--------------------------------------------------------------------------
     |

@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             ['group' => 'contact', 'key' => 'office_india_address', 'value' => 'Dehradun, Uttarakhand (INDIA) 248001'],
             ['group' => 'contact', 'key' => 'office_canada_company', 'value' => 'DNE Technology Consultants INC.'],
             ['group' => 'contact', 'key' => 'office_canada_address', 'value' => 'Vancouver, BC, Canada'],
+            ['group' => 'contact', 'key' => 'office_india_visible', 'value' => '0'],
             ['group' => 'contact', 'key' => 'office_india_company', 'value' => 'DNECO Labs Private Limited'],
             ['group' => 'social', 'key' => 'facebook_url', 'value' => 'https://facebook.com/dneconsultants'],
             ['group' => 'social', 'key' => 'instagram_url', 'value' => 'https://instagram.com/dneconsultants'],

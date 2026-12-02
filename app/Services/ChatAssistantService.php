@@ -143,6 +143,9 @@ class ChatAssistantService
             'Canada' => ['office_canada_company', 'office_canada_address', 'Office', 'Vancouver, BC, Canada', 'DNE Technology Consultants INC.'],
             'India' => ['office_india_company', 'office_india_address', 'Registered Office', 'Dehradun, Uttarakhand (INDIA) 248001', 'DNECO Labs Private Limited'],
         ] as $country => [$companyKey, $addressKey, $label, $default, $defaultCompany]) {
+            if ($country === 'India' && Setting::get('office_india_visible') !== '1') {
+                continue; // hidden for now (Admin → Settings → Contact)
+            }
             $company = trim((string) (Setting::get($companyKey) ?: $defaultCompany));
             $address = trim((string) (Setting::get($addressKey) ?: $default));
             $details = array_filter([$company, $address ? "{$label}: {$address}" : null]);

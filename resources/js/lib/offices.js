@@ -1,12 +1,13 @@
 // Company offices (Canada first) shown on the Contact page and in the footer.
 // Names and addresses are edited in Admin → Settings → Contact.
+// The India office is hidden unless "Show India office" is switched on there.
 export const CANADA_COMPANY_DEFAULT = 'DNE Technology Consultants INC.';
 export const CANADA_ADDRESS_DEFAULT = 'Vancouver, BC, Canada';
 export const INDIA_COMPANY_DEFAULT = 'DNECO Labs Private Limited';
 export const INDIA_ADDRESS_DEFAULT = 'Dehradun, Uttarakhand (INDIA) 248001';
 
 export function getOffices(settings = {}) {
-  return [
+  const offices = [
     {
       key: 'canada',
       country: 'Canada',
@@ -22,4 +23,6 @@ export function getOffices(settings = {}) {
       address: settings.office_india_address || INDIA_ADDRESS_DEFAULT,
     },
   ];
+
+  return offices.filter((o) => o.key !== 'india' || settings.office_india_visible === '1');
 }

@@ -118,7 +118,7 @@ class ProductPageController extends Controller
                 Mail::to($contact->email)->send(new ContactThankYou($contact));
             }
             if ($contact) {
-                Mail::to('letsbuild@dneco.io')->send(new ContactAdminNotification($contact));
+                ContactAdminNotification::sendToTeam($contact);
             }
         } catch (\Throwable $e) {
             Log::error('Failed to send product interest emails: ' . $e->getMessage());
